@@ -343,6 +343,7 @@ A "call" event which represents a function call has the following attributes:
 * **receiver** *Optional* parameter object describing the object on which the function is called. Corresponds to the `receiver`, `self` and `this` concept found in various programming languages.
 * **parameters** *Recommended* array of parameter objects describing the function call parameters.
 * **static** *Required* flag if the method is class-scoped (static) or instance-scoped. Must be `true` or `false`. Example: true.
+* **labels** *Optional* list of labels describing this particular call, in addition to the `labels` of the called `function` in the class map. Function labels say what a function is and apply to every call of it; call labels say something that can differ from call to call. Example: a signing function labelled `crypto.pkey` in the class map, called with an RSA key and SHA-256 in one call, labelled `crypto.algorithm.RSA`, `crypto.key_size.2048` and `crypto.algorithm.SHA256`. Consumers should treat a call as having both its own labels and its function's labels.
 
 **Note**
 
@@ -627,6 +628,9 @@ A schema validator is available:
 [appmap-js validator](https://github.com/getappmap/appmap-js/tree/main/packages/validate)
 
 # Changelog
+## v1.15.0
+* Add optional `labels` to function `call` events, for labels that apply to a particular call rather than to every call of the function.
+
 ## v1.14.0
 * Add optional `metadata.trimmed` and `metadata.sanitized` provenance markers, written by the AppMap CLI's `trim` and `sanitize` commands.
 
